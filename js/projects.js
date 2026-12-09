@@ -375,6 +375,8 @@
     if (!s.projects.includes(id)) { fail("찾는 프로젝트가 없습니다."); return; }
 
     const cat = s.categories.find((c) => c.id === p.category);
+    const fullName = typeof p.fullName === "string" ? p.fullName.trim() : "";
+    const showFullName = fullName && fullName !== String(p.name ?? "").trim();
     const ctx = { cat };
     const extras = (p.extras || []).filter((x) => panels[x.type]).map((x) => ({ key: slug(x.title || x.type), title: x.title || x.type, extra: x }));
     const tabs = [...BASE_TABS, ...extras];
@@ -395,7 +397,7 @@
             <nav class="pcrumb" aria-label="위치"><a href="/projects/">Projects</a><span>/</span><a href="/projects/?category=${esc(p.category)}">${esc(cat ? cat.name : p.category)}</a></nav>
             <div class="phero__meta">${C.statusHTML(p.status)}${p.version ? `<span>v${esc(p.version)}</span>` : ""}${p.updated ? `<span>Updated ${esc(p.updated)}</span>` : ""}</div>
             <h1 class="phero__title">${esc(p.name)}</h1>
-            ${p.fullName ? `<p class="phero__full">${esc(p.fullName)}</p>` : ""}
+            ${showFullName ? `<p class="phero__full">${esc(fullName)}</p>` : ""}
             <p class="phero__tagline">${esc(p.tagline)}</p>
             <div class="prose phero__summary">${md(p.summary)}</div>
             ${(primary.length || rest.length || p.github) ? `<div class="hero__actions phero__actions">
