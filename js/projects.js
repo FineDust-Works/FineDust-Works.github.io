@@ -15,6 +15,13 @@
     { key: "development", title: "Development" },
     { key: "changelog", title: "Changelog" },
   ];
+  // Keep the reading order consistent even when extras arrive in another order.
+  const TAB_ORDER = ["overview", "features", "gallery", "playground", "architecture", "development", "runtime-limitations", "downloads", "changelog"];
+  const tabOrder = (tab) => {
+    const key = ["gallery", "playground", "downloads"].includes(tab.extra?.type) ? tab.extra.type : tab.key;
+    const index = TAB_ORDER.indexOf(key);
+    return index < 0 ? TAB_ORDER.length : index;
+  };
   const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const has = (v) => (Array.isArray(v) ? v.length > 0 : !!v);
   const pad = (n) => String(n).padStart(2, "0");
@@ -395,7 +402,7 @@
     const showFullName = fullName && fullName !== String(p.name ?? "").trim();
     const ctx = { cat };
     const extras = (p.extras || []).filter((x) => panels[x.type] && hasExtraContent(x)).map((x) => ({ key: slug(x.title || x.type), title: x.title || x.type, extra: x }));
-    const tabs = [...BASE_TABS.filter((t) => hasPanelContent(t.key, p)), ...extras];
+    const tabs = [...BASE_TABS.filter((t) => hasPanelContent(t.key, p)), ...extras].sort((a, b) => tabOrder(a) - tabOrder(b));
     const want = params.get("tab");
     let current = tabs.some((t) => t.key === want) ? want : "overview";
 
