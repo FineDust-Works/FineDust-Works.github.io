@@ -18,6 +18,22 @@
   const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const has = (v) => (Array.isArray(v) ? v.length > 0 : !!v);
   const pad = (n) => String(n).padStart(2, "0");
+  const hasText = (value) => typeof value === "string" && value.trim().length > 0;
+  const hasPanelContent = (key, p) => {
+    const data = p[key] || {};
+    if (key === "overview") return true;
+    if (key === "features") return has(p.features);
+    if (key === "architecture") return hasText(data.intro) || has(data.stack) || has(data.diagram?.groups) || has(data.flow) || has(data.decisions) || has(data.algorithms);
+    if (key === "development") return hasText(data.intro) || has(data.timeline) || has(data.challenges) || has(data.abandoned) || has(data.lessons);
+    if (key === "changelog") return has(data.releases) || has(data.roadmap);
+    return false;
+  };
+  const hasExtraContent = (x) => {
+    if (x.type === "notes") return has(x.sections);
+    if (x.type === "gallery" || x.type === "downloads") return has(x.items);
+    if (x.type === "playground") return hasText(x.src);
+    return false;
+  };
 
   /* ---------- reveal for rendered content (main.js only sees the initial DOM) ---------- */
   const io = new IntersectionObserver((entries) => {
@@ -160,12 +176,12 @@
           <div class="pfeat__body reveal">
             <span class="card__no">/${pad(i + 1)}</span>
             <h2 class="pfeat__title">${esc(f.title)}</h2>
-            <p class="pfeat__summary">${inline(f.summary)}</p>
-            <dl class="pfeat__dl">
-              ${f.how ? `<div><dt>How it works</dt><dd>${inline(f.how)}</dd></div>` : ""}
-              ${f.useCase ? `<div><dt>Use case</dt><dd>${inline(f.useCase)}</dd></div>` : ""}
-              ${f.edge ? `<div><dt>Why it's different</dt><dd>${inline(f.edge)}</dd></div>` : ""}
-            </dl>
+            ${hasText(f.summary) ? `<p class="pfeat__summary">${inline(f.summary)}</p>` : ""}
+            ${[f.how, f.useCase, f.edge].some(hasText) ? `<dl class="pfeat__dl">
+              ${hasText(f.how) ? `<div><dt>How it works</dt><dd>${inline(f.how)}</dd></div>` : ""}
+              ${hasText(f.useCase) ? `<div><dt>Use case</dt><dd>${inline(f.useCase)}</dd></div>` : ""}
+              ${hasText(f.edge) ? `<div><dt>Why it's different</dt><dd>${inline(f.edge)}</dd></div>` : ""}
+            </dl>` : ""}
           </div>
         </li>`).join("")}</ol>`;
     },
@@ -378,8 +394,8 @@
     const fullName = typeof p.fullName === "string" ? p.fullName.trim() : "";
     const showFullName = fullName && fullName !== String(p.name ?? "").trim();
     const ctx = { cat };
-    const extras = (p.extras || []).filter((x) => panels[x.type]).map((x) => ({ key: slug(x.title || x.type), title: x.title || x.type, extra: x }));
-    const tabs = [...BASE_TABS, ...extras];
+    const extras = (p.extras || []).filter((x) => panels[x.type] && hasExtraContent(x)).map((x) => ({ key: slug(x.title || x.type), title: x.title || x.type, extra: x }));
+    const tabs = [...BASE_TABS.filter((t) => hasPanelContent(t.key, p)), ...extras];
     const want = params.get("tab");
     let current = tabs.some((t) => t.key === want) ? want : "overview";
 
