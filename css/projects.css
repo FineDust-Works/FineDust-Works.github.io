@@ -107,13 +107,18 @@ code {
   -webkit-mask-image: radial-gradient(ellipse 60% 70% at 75% 40%, #000 10%, transparent 70%);
 }
 .phero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.phero__text { min-width: 0; container-type: inline-size; overflow-wrap: anywhere; }
 .pcrumb { display: flex; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-mute); }
 .pcrumb a { transition: color 0.25s; }
 .pcrumb a:hover { color: var(--white); }
 .phero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 30px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--text-mute); }
 .phero__title {
-  font-family: var(--font-display); font-weight: 300; font-size: clamp(56px, 8vw, 112px);
-  line-height: 0.95; letter-spacing: -0.045em; margin-top: 18px;
+  font-family: var(--font-display); font-weight: 300;
+  /* Size against the text column, not the full viewport beside the cover. */
+  font-size: clamp(36px, 4.5vw, 80px);
+  font-size: clamp(36px, 14cqi, 96px);
+  line-height: 1.08; letter-spacing: -0.045em; margin-top: 18px;
+  overflow-wrap: anywhere; text-wrap: balance;
   animation: condense 1.2s var(--ease) both;
 }
 .phero__full { font-family: var(--font-display); font-size: clamp(16px, 1.6vw, 20px); color: var(--slate); margin-top: 12px; letter-spacing: -0.01em; }
