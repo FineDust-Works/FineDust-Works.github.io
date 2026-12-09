@@ -249,7 +249,7 @@
           <span>${esc(d.label)}</span><span class="plinks__url">${inline(d.note || "")}</span><span class="lab__arrow" aria-hidden="true">↓</span></a></li>`).join("")}</ul>`;
     },
     notes(p, ctx, x) {
-      return (x.sections || []).map((s) => sec(x.title, esc(s.heading), `<div class="prose reveal">${md(s.body)}</div>`)).join("");
+      return (x.sections || []).map((s, i) => sec(`/${pad(i + 1)}`, esc(s.heading), `<div class="prose reveal">${md(s.body)}</div>`)).join("");
     },
   };
   const emptyPanel = () => `<p class="pgroup__empty">이 항목은 아직 정리 중입니다.</p>`;
