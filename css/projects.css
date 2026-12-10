@@ -20,7 +20,7 @@ code {
 }
 .tags--lg li { font-size: 12px; padding: 6px 14px; color: var(--text-dim); }
 
-.psec { margin-top: clamp(64px, 9vw, 112px); }
+.psec { margin-top: clamp(32px, 4vw, 48px); }
 .psec__head { margin-bottom: 28px; }
 .psec__title {
   font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.8vw, 36px);
@@ -47,9 +47,9 @@ code {
 .ploading { font-family: var(--font-mono); font-size: 13px; color: var(--text-mute); animation: pulse 1.6s ease-in-out infinite; }
 
 /* ---------- list view ---------- */
-.plist { padding-top: clamp(140px, 16vw, 200px); background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, #071121 100%); }
+.plist { padding-top: clamp(104px, 10vw, 128px); background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, #071121 100%); }
 .plist .h2 { margin-top: 18px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -24px 0 clamp(40px, 6vw, 64px); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
 .chip {
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--text-dim);
   padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer;
@@ -61,7 +61,7 @@ code {
 .chip[aria-pressed="true"] span { color: rgba(0,0,0,0.55); }
 
 .pgroups { border-top: 1px solid var(--line); }
-.pgroup { padding: 40px 0 48px; border-bottom: 1px solid var(--line); }
+.pgroup { padding: 28px 0; border-bottom: 1px solid var(--line); }
 .pgroup__head { display: grid; grid-template-columns: 64px minmax(160px, 260px) 1fr auto; align-items: baseline; gap: 20px; }
 .pgroup__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.01em; }
 .pgroup__summary { color: var(--text-dim); font-size: 14.5px; word-break: keep-all; max-width: 520px; }
@@ -93,7 +93,7 @@ code {
 
 /* ---------- detail hero ---------- */
 .phero {
-  position: relative; padding: clamp(130px, 14vw, 180px) 0 clamp(56px, 7vw, 88px);
+  position: relative; padding: clamp(104px, 10vw, 128px) 0 40px;
   background:
     radial-gradient(90% 70% at 80% 30%, rgba(10, 23, 41, 0.9) 0%, rgba(0, 0, 0, 0) 70%),
     var(--void);
@@ -161,7 +161,7 @@ code {
 .ptab[aria-selected="true"] span { color: var(--ash); }
 .ptab:focus-visible { outline-offset: -2px; }
 
-.ppanels { padding-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(96px, 12vw, 150px); }
+.ppanels { padding-top: 36px; padding-bottom: 56px; }
 .ppanel { animation: panelIn 0.6s var(--ease) both; }
 @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } }
 .ppanel__head { margin-bottom: clamp(32px, 4vw, 48px); }
