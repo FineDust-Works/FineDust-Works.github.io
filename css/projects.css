@@ -154,7 +154,7 @@ code {
   transition: color 0.25s;
 }
 .ptab span { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-mute); letter-spacing: 0.08em; }
-.ptab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--smoke); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+.ptab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--smoke); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
 .ptab:hover { color: var(--white); }
 .ptab[aria-selected="true"] { color: var(--white); }
 .ptab[aria-selected="true"]::after { transform: scaleX(1); }
