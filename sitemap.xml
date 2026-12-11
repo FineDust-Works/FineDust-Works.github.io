@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://finedustworks.com/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://finedustworks.com/projects/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://finedustworks.com/projects/?id=fdpt</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://finedustworks.com/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://finedustworks.com/projects/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://finedustworks.com/projects/fdpt/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://finedustworks.com/projects/pimpi/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://finedustworks.com/projects/soundfunnel/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://finedustworks.com/projects/human-describes-in-game/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

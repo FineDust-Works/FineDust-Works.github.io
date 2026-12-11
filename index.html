@@ -243,14 +243,34 @@
           <p class="section__note">진행 중인 실험과 프로젝트를 소개합니다.</p>
         </header>
 
-        <!-- Rendered from the project content (js/content.js). This row is the no-JS fallback. -->
+        <!-- Rendered from the project content (js/content.js). Prerendered by scripts/prerender.mjs; main.js re-renders it from the live content. -->
         <ul class="lab__list" id="labList">
+<!-- prerender:lab -->
           <li class="lab__item reveal">
             <span class="lab__status lab__status--live">Beta</span>
-            <h3><a class="lab__link" href="/projects/?id=fdpt">FdPT<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
-            <p>슬라이드가 곧 웹 애플리케이션이 되는 발표 도구</p>
+            <h3><a class="lab__link" href="/projects/fdpt/">FdPT<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+            <p>웹 데모와 청중 참여를 슬라이드 안에서 진행하는 발표 도구</p>
             <span class="lab__cat">Software · Web</span>
           </li>
+          <li class="lab__item reveal">
+            <span class="lab__status">Prototype</span>
+            <h3><a class="lab__link" href="/projects/pimpi/">PIMPI<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+            <p>말이나 글로 PC 작업을 요청하는 로컬 개인 비서</p>
+            <span class="lab__cat">AI Agents · Local AI</span>
+          </li>
+          <li class="lab__item reveal">
+            <span class="lab__status">Prototype</span>
+            <h3><a class="lab__link" href="/projects/soundfunnel/">SoundFunnel<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+            <p>휴대폰에 연결한 이어폰으로 PC 소리까지 듣는 앱</p>
+            <span class="lab__cat">Software · Windows</span>
+          </li>
+          <li class="lab__item reveal">
+            <span class="lab__status lab__status--live">Live</span>
+            <h3><a class="lab__link" href="/projects/human-describes-in-game/">Human Describes in Game<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+            <p>카드로 만든 문장을 읽고 친구의 감각을 맞히는 온라인 파티게임</p>
+            <span class="lab__cat">Games · Web</span>
+          </li>
+<!-- /prerender:lab -->
         </ul>
         <div class="lab__more reveal">
           <a class="btn btn--ghost" href="/projects/"><span class="btn__face">모든 프로젝트 보기<span class="btn__arrow" aria-hidden="true">→</span></span></a>
@@ -267,9 +287,6 @@
         <a class="contact__mail" href="mailto:hello@finedustworks.com" title="클릭하면 주소가 복사됩니다">hello@finedustworks.com</a>
         <ul class="socials">
           <li><a href="https://github.com/FineDust-Works" target="_blank" rel="noopener noreferrer" aria-label="FineDust-Works GitHub 조직 (새 탭)">GitHub</a></li>
-          <li><a aria-disabled="true" title="준비 중">X</a></li>
-          <li><a aria-disabled="true" title="준비 중">YouTube</a></li>
-          <li><a aria-disabled="true" title="준비 중">Blog</a></li>
         </ul>
       </div>
     </section>
