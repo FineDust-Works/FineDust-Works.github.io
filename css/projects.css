@@ -146,7 +146,7 @@ code {
 .psection-nav__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .psection-nav__label { font-size: 12px; color: var(--text-mute); }
 .psection-nav__text strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(16px, 2vw, 22px); line-height: 1.35; overflow-wrap: anywhere; color: var(--text); }
-.ptabs__inner { position: relative; display: flex; gap: clamp(20px, 3vw, 40px); overflow-x: auto; scrollbar-width: none; }
+.ptabs__inner { position: relative; display: flex; gap: clamp(20px, 3vw, 40px); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
 .ptabs__inner::-webkit-scrollbar { display: none; }
 .ptab {
   position: relative; flex: none; display: inline-flex; align-items: baseline; gap: 8px;

@@ -490,6 +490,14 @@
       }
     }
     root.querySelectorAll(".ptabs__inner").forEach((strip) => {
+      tabsEl.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return; // Preserve browser zoom and trackpad pinch gestures.
+        e.preventDefault(); // Keep the page still, including at either end of the strip.
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const unit = e.deltaMode === 1 ? parseFloat(getComputedStyle(strip).lineHeight) || 24
+          : e.deltaMode === 2 ? strip.clientWidth : 1;
+        strip.scrollLeft += delta * unit;
+      }, { passive: false });
       strip.addEventListener("click", (e) => {
         const a = e.target.closest(".ptab");
         if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
