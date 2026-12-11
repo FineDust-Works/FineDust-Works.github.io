@@ -1,0 +1,39 @@
+# Refreshes the static snapshot of the project content (scripts/prerender.mjs).
+# The live site still fetches the content repo at runtime; this keeps the HTML that
+# crawlers and link previews read in step with it.
+name: Prerender project pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["projects/*/index.html", "projects/*/.prerendered", "sitemap.xml"]
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours, picks up edits made in the content repo
+  workflow_dispatch:
+  repository_dispatch:
+    types: [content-updated] # optional: the content repo can send this after a push
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prerender
+  cancel-in-progress: false
+
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/prerender.mjs
+      - name: Commit if anything changed
+        run: |
+          git add -A index.html projects sitemap.xml
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: prerender project pages"
+          git push

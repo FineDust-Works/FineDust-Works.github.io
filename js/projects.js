@@ -56,10 +56,12 @@
   const sec = (kicker, title, body, extra = "") =>
     `<section class="psec${extra}"><header class="psec__head reveal"><p class="kicker">${esc(kicker)}</p>${title ? `<h2 class="psec__title">${title}</h2>` : ""}</header>${body}</section>`;
 
-  function setMeta(title, desc) {
+  function setMeta(title, desc, path) {
     document.title = title;
     const m = document.querySelector('meta[name="description"]');
     if (m && desc) m.setAttribute("content", desc);
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon && path) canon.setAttribute("href", `https://finedustworks.com${path}`);
   }
 
   function fail(msg) {
@@ -406,7 +408,7 @@
     const want = params.get("tab");
     let current = tabs.some((t) => t.key === want) ? want : "overview";
 
-    setMeta(`${p.name} — FineDust Works`, `${p.name}: ${p.tagline}`);
+    setMeta(`${p.name} — FineDust Works`, `${p.name}: ${p.tagline}`, C.projectUrl(id));
     const github = p.githubVisibility === "public" && typeof p.github === "string"
       && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(p.github) ? p.github : "";
     const primary = (p.links || []).filter((l) => l.primary);
@@ -538,7 +540,9 @@
     reveal(root);
   }
 
-  const id = params.get("id");
+  // /projects/<id>/ is the canonical address; /projects/?id=<id> still works for old links
+  // and for projects added to the content repo before the next prerender run.
+  const id = (location.pathname.match(/^\/projects\/([a-z0-9-]+)\/?$/) || [])[1] || params.get("id");
   const run = id ? renderDetail(id) : renderList();
   run.catch((e) => { console.error(e); fail("프로젝트를 불러오지 못했습니다."); });
 })();
