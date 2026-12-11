@@ -39,10 +39,30 @@ window.FDContent = (() => {
     return sitePromise;
   }
 
+  /* A project can name a server that sleeps when idle (e.g. a free Render instance) in
+     `wake`. Any page that lists the project sends it one request, so the server is
+     starting up while the visitor reads, instead of after they click "play".
+     At most once per URL per tab every 5 minutes; the response is ignored. */
+  const WAKE_EVERY = 5 * 60 * 1000;
+  const woken = new Set();
+  function wake(p) {
+    const url = p && p.wake;
+    if (typeof url !== "string" || !/^https:\/\/\S+$/.test(url) || woken.has(url)) return;
+    woken.add(url);
+    try {
+      const key = `fd-wake:${url}`;
+      if (Date.now() - (Number(sessionStorage.getItem(key)) || 0) < WAKE_EVERY) return;
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch (_) { /* storage unavailable: still wake once per page */ }
+    fetch(url, { mode: "no-cors", cache: "no-store", credentials: "omit", keepalive: true }).catch(() => {});
+  }
+
   async function project(id) {
     if (!/^[a-z0-9-]+$/.test(id || "")) throw new Error("bad id");
     if (!projectCache.has(id)) {
-      projectCache.set(id, site().then(() => fetchJSON(`${base}projects/${id}/project.json`)));
+      projectCache.set(id, site()
+        .then(() => fetchJSON(`${base}projects/${id}/project.json`))
+        .then((p) => { wake(p); return p; }));
     }
     return projectCache.get(id);
   }
