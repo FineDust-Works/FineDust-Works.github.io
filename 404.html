@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>404 — FineDust Works</title>
   <meta name="robots" content="noindex" />
+  <script>
+    // A project added to the content repo has no static page until the next prerender run;
+    // send /projects/<id>/ to the runtime-rendered /projects/?id=<id> meanwhile.
+    (function () {
+      var m = location.pathname.match(/^\/projects\/([a-z0-9-]+)\/?$/);
+      if (m) location.replace("/projects/?id=" + m[1] + location.search.replace(/^\?/, "&") + location.hash);
+    })();
+  </script>
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />

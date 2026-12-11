@@ -89,7 +89,8 @@ window.FDContent = (() => {
     return `<span class="lab__status${s.live ? " lab__status--live" : ""}">${esc(s.label)}</span>`;
   };
 
-  const projectUrl = (id, tab) => `/projects/?id=${encodeURIComponent(id)}${tab ? `&tab=${encodeURIComponent(tab)}` : ""}`;
+  // Clean URLs: scripts/prerender.mjs writes a static page for each project at /projects/<id>/.
+  const projectUrl = (id, tab) => `/projects/${encodeURIComponent(id)}/${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`;
 
   return { site, project, projects, media, esc, inline, md, status, statusHTML, projectUrl };
 })();
