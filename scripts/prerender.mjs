@@ -88,7 +88,7 @@ const labRow = (p, catName, C) => `          <li class="lab__item reveal">
             ${C.statusHTML(p.status)}
             <h3><a class="lab__link" href="${C.projectUrl(p.id)}">${C.esc(p.name)}<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
             <p>${C.esc(p.tagline)}</p>
-            <span class="lab__cat">${C.esc([catName(p.category), (p.tags || [])[0]].filter(Boolean).join(" · "))}</span>
+            <span class="lab__cat">${C.esc(catName(p.category))}</span>
           </li>`;
 
 function listView(site, list, C) {

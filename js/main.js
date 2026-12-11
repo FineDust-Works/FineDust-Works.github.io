@@ -403,7 +403,7 @@
           ${C.statusHTML(p.status)}
           <h3><a class="lab__link" href="${C.projectUrl(p.id)}">${C.esc(p.name)}<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
           <p>${C.esc(p.tagline)}</p>
-          <span class="lab__cat">${C.esc([catName(p.category), (p.tags || [])[0]].filter(Boolean).join(" · "))}</span>
+          <span class="lab__cat">${C.esc(catName(p.category))}</span>
         </li>`).join("");
       labList.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
     }).catch(() => { /* keep the static fallback row */ });
