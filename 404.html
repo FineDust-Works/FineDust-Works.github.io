@@ -13,31 +13,28 @@
       if (m) location.replace("/projects/?id=" + m[1] + location.search.replace(/^\?/, "&") + location.hash);
     })();
   </script>
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#26282a" />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
-  <style>
-    .lost { min-height: var(--viewport-height); display: grid; place-items: center; text-align: center; padding: 48px var(--gutter);
-      background: radial-gradient(ellipse 900px 600px at 50% 55%, rgba(10,23,41,0.95), rgba(36,41,43,0.25) 45%, transparent 70%); }
-    .lost img { width: 64px; height: auto; margin: 0 auto 36px; opacity: 0.9; }
-    .lost h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(40px, 7vw, 88px); line-height: 1.05; letter-spacing: -0.04em; }
-    .lost h1 span { color: var(--slate); }
-    .lost p { margin: 20px auto 36px; color: var(--text-dim); max-width: 32ch; word-break: keep-all; }
-  </style>
 </head>
 <body>
-  <main class="lost">
-    <div>
-      <img src="/assets/logo.svg" alt="" width="64" height="72" />
-      <p class="kicker">404 — Not found</p>
-      <h1>페이지를<br /><span>찾을 수 없습니다.</span></h1>
-      <p>페이지가 이동되었거나 주소가 잘못되었을 수 있습니다.</p>
-      <a class="btn btn--solid" href="/"><span class="btn__face">홈으로 돌아가기</span></a>
-    </div>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="page top">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="25" height="28" />FineDust Works</a>
+    <nav aria-label="주 메뉴"><ul>
+      <li><a href="/projects/">작업</a></li>
+      <li><a href="/#about">소개</a></li>
+      <li><a href="/#contact">연락</a></li>
+    </ul></nav>
+  </header>
+
+  <main class="page" id="main">
+    <h1 class="title">페이지를 찾을 수 없습니다.</h1>
+    <p class="lost">주소가 바뀌었거나 잘못 입력되었습니다. <a class="link" href="/">홈으로 가기</a></p>
   </main>
 </body>
 </html>

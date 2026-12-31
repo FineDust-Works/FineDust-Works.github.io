@@ -78,7 +78,7 @@ window.FDContent = (() => {
   function media(p, src) {
     if (!src) return "";
     if (/^(https?:)?\/\//.test(src) || src.startsWith("/") || src.startsWith("data:")) return src;
-    return `${base}projects/${p.id}/${src}`;
+    return `${base || REMOTE}projects/${p.id}/${src}`;
   }
 
   /* ---------- tiny text format: **bold**, `code`, [link](url), blank line = paragraph ---------- */
@@ -95,22 +95,30 @@ window.FDContent = (() => {
   }
 
   const STATUS = {
-    idea: { label: "Idea", live: false },
-    prototype: { label: "Prototype", live: false },
-    "in-progress": { label: "In progress", live: true },
-    beta: { label: "Beta", live: true },
-    live: { label: "Live", live: true },
-    paused: { label: "Paused", live: false },
-    archived: { label: "Archived", live: false },
+    idea: "구상",
+    prototype: "시제품",
+    "in-progress": "개발 중",
+    beta: "베타",
+    live: "공개",
+    paused: "멈춤",
+    archived: "보관",
   };
-  const status = (key) => STATUS[key] || { label: key || "—", live: false };
-  const statusHTML = (key) => {
-    const s = status(key);
-    return `<span class="lab__status${s.live ? " lab__status--live" : ""}">${esc(s.label)}</span>`;
-  };
+  const status = (key) => STATUS[key] || key || "";
 
   // Clean URLs: scripts/prerender.mjs writes a static page for each project at /projects/<id>/.
   const projectUrl = (id, tab) => `/projects/${encodeURIComponent(id)}/${tab ? `?tab=${encodeURIComponent(tab)}` : ""}`;
 
-  return { site, project, projects, media, esc, inline, md, status, statusHTML, projectUrl };
+  /** Replace `el`'s content only when it differs from the prerendered snapshot, so an
+      up-to-date page doesn't flash, reload its iframes or lose its scroll position.
+      Returns whether it changed anything. */
+  function swap(el, html, current = el.innerHTML) {
+    const next = document.createElement("template");
+    next.innerHTML = html;
+    const norm = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/\s+/g, " ").replace(/> </g, "><").trim();
+    if (norm(next.innerHTML) === norm(current)) return false;
+    el.replaceChildren(next.content);
+    return true;
+  }
+
+  return { site, project, projects, media, esc, inline, md, status, projectUrl, swap };
 })();

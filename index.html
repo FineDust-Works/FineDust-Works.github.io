@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FineDust Works</title>
-  <meta name="description" content="FineDust Works — 로봇, 작은 디바이스, 개발 툴, AI 에이전트, 소프트웨어와 게임을 만드는 1인 스튜디오." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="작은 생각을 쓸 수 있는 것으로 만듭니다. 소프트웨어와 AI 비서, 게임을 만드는 1인 스튜디오 FineDust Works." />
+  <meta name="theme-color" content="#26282a" />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://finedustworks.com/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
   <meta property="og:title" content="FineDust Works" />
-  <meta property="og:description" content="하드웨어부터 소프트웨어, 게임까지 만드는 1인 스튜디오." />
+  <meta property="og:description" content="작은 생각을 쓸 수 있는 것으로 만듭니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://finedustworks.com/" />
   <meta property="og:site_name" content="FineDust Works" />
@@ -20,299 +20,85 @@
   <meta property="og:image" content="https://finedustworks.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="FineDust Works — Small particles. Shaped into things that work." />
+  <meta property="og:image:alt" content="FineDust Works. 작은 생각을 쓸 수 있는 것으로 만듭니다." />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="nav">
-    <a class="nav__brand" href="#top" aria-label="FineDust Works 홈">
-      <img src="assets/logo.svg" alt="" width="22" height="25" />
-      <span>FineDust<b>Works</b></span>
-    </a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">
-      <span></span><span></span>
-    </button>
-    <nav class="nav__links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#domains">Domains</a>
-      <a href="#approach">Approach</a>
-      <a href="#lab">Lab</a>
-      <a href="/projects/">Projects</a>
-      <a href="#contact" class="nav__cta">Contact</a>
-    </nav>
+  <header class="page top">
+    <a class="brand" href="#"><img src="/assets/logo.svg" alt="" width="25" height="28" />FineDust Works</a>
+    <nav aria-label="주 메뉴"><ul>
+      <li><a href="#work">작업</a></li>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#contact">연락</a></li>
+    </ul></nav>
   </header>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <canvas class="hero__canvas" id="dust" aria-hidden="true"></canvas>
-      <div class="hero__vignette" aria-hidden="true"></div>
+  <main class="page" id="main">
+    <h1 class="title">작은 생각을 쓸&nbsp;수&nbsp;있는&nbsp;것으로 만듭니다.</h1>
 
-      <div class="hero__inner">
-        <p class="eyebrow"><span class="dot"></span>Independent studio · Est. 2026</p>
-        <h1 class="hero__title">
-          <span class="line">Small particles.</span>
-          <span class="line line--dim">Shaped into things</span>
-          <span class="line line--dim">that work.</span>
-        </h1>
-        <p class="hero__lede">
-          FineDust Works는 로봇과 작은 디바이스, 개발 툴, AI 에이전트,
-          소프트웨어와 게임을 만드는 1인 스튜디오입니다.
-          작은 아이디어에서 시작해, 직접 만들고 다듬어 갑니다.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="#domains"><span class="btn__face">무엇을 만드나요</span></a>
-          <a class="btn btn--ghost" href="#contact"><span class="btn__face">함께 만들기<span class="btn__arrow" aria-hidden="true">→</span></span></a>
-        </div>
-      </div>
-
-      <a class="hero__scroll" href="#about" aria-label="아래로 스크롤">
-        <span>scroll</span><i></i>
-      </a>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about">
-      <div class="wrap about__grid">
-        <div class="about__label reveal">
-          <p class="kicker">01 — About</p>
-          <div class="about__mark">
-            <!-- One coordinate system for grid + logo, so the guides pass exactly through
-                 the dot centres. Box = logo width / 0.38, centred on the logo. -->
-            <svg class="guides" viewBox="-51.67 -48.29 144.08 144.08" role="img" aria-label="FineDust Works 로고와 6개의 행, 1개의 기둥 가이드">
-              <defs>
-                <radialGradient id="gFade" cx="0.5" cy="0.5" r="0.5">
-                  <stop offset="0.35" stop-color="#fff" />
-                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
-                </radialGradient>
-                <mask id="gMask" maskUnits="userSpaceOnUse" x="-51.67" y="-48.29" width="144.08" height="144.08">
-                  <rect x="-51.67" y="-48.29" width="144.08" height="144.08" fill="url(#gFade)" />
-                </mask>
-              </defs>
-              <g class="guides__lines" mask="url(#gMask)">
-                <line class="guides__col" x1="0" y1="-48.29" x2="0" y2="95.79" />
-                <line class="guides__row" style="--i:0" x1="-51.67" y1="0" x2="92.41" y2="0" />
-                <line class="guides__row" style="--i:1" x1="-51.67" y1="9.5" x2="92.41" y2="9.5" />
-                <line class="guides__row" style="--i:2" x1="-51.67" y1="19" x2="92.41" y2="19" />
-                <line class="guides__row" style="--i:3" x1="-51.67" y1="28.5" x2="92.41" y2="28.5" />
-                <line class="guides__row" style="--i:4" x1="-51.67" y1="38" x2="92.41" y2="38" />
-                <line class="guides__row" style="--i:5" x1="-51.67" y1="47.5" x2="92.41" y2="47.5" />
-              </g>
-              <g class="guides__labels" aria-hidden="true">
-                <text x="1.8" y="-39">C1</text>
-                <text x="-45" y="1.3">R1</text>
-                <text x="-45" y="10.8">R2</text>
-                <text x="-45" y="20.3">R3</text>
-                <text x="-45" y="29.8">R4</text>
-                <text x="-45" y="39.3">R5</text>
-                <text x="-45" y="48.8">R6</text>
-              </g>
-              <image class="guides__logo" href="assets/logo.svg" x="-7" y="-7" width="54.75" height="61.5" />
-            </svg>
-          </div>
-        </div>
-        <div class="about__body">
-          <h2 class="h2 reveal">작은 것부터,<br /><em>하나씩 만듭니다.</em></h2>
-          <p class="reveal">
-            한 줄의 코드, 하나의 센서, 하나의 프롬프트, 하나의 픽셀.
-            FineDust Works는 작은 부분부터 직접 만들고 시험하며
-            프로젝트를 구체화합니다.
-          </p>
-          <p class="reveal">
-            하드웨어와 소프트웨어, 개발 도구와 게임을 두루 다룹니다.
-            한 사람이 설계부터 구현까지 맡아,
-            필요한 부분을 빠르게 시도하고 개선합니다.
-          </p>
-          <dl class="stats reveal">
-            <div><dt>1</dt><dd>Maker</dd></div>
-            <div><dt>6</dt><dd>Domains</dd></div>
-            <div><dt>∞</dt><dd>Particles</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ DOMAINS ============ -->
-    <section class="section domains" id="domains">
-      <div class="wrap">
-        <header class="section__head reveal">
-          <p class="kicker">02 — Domains</p>
-          <h2 class="h2">만들고 있는 <em>여섯 가지 분야</em></h2>
-        </header>
-
-        <ol class="cards">
-          <li class="card reveal">
-            <span class="card__no">/01</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="14" width="24" height="18" rx="4"/><circle cx="19" cy="23" r="2.5"/><circle cx="29" cy="23" r="2.5"/><path d="M24 14V8M21 8h6M16 32v6M32 32v6M8 21v6M40 21v6"/></svg>
-            <h3>Robotics</h3>
-            <p>소형 로봇을 만듭니다. 액추에이터, 센서 퓨전, 제어 루프까지 직접 설계합니다.</p>
-            <ul class="tags"><li>ROS 2</li><li>Embedded</li><li>Control</li></ul>
-          </li>
-          <li class="card reveal">
-            <span class="card__no">/02</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="10" width="20" height="28" rx="3"/><path d="M14 18H8M14 24H8M14 30H8M34 18h6M34 24h6M34 30h6"/><circle cx="24" cy="24" r="4"/></svg>
-            <h3>Tiny Objects</h3>
-            <p>손바닥 위의 하드웨어. 임베디드 시스템부터 소형 기구와 일상용 비전원 액세서리까지 직접 설계하고 제작합니다.</p>
-            <ul class="tags"><li>ESP32</li><li>PCB</li><li>Firmware</li></ul>
-          </li>
-          <li class="card reveal">
-            <span class="card__no">/03</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10a8 8 0 0 0-7.6 10.4L10 32.8 15.2 38l12.4-12.4A8 8 0 0 0 38 18l-5 5-5-5 5-5a8 8 0 0 0-3-3z"/></svg>
-            <h3>Tools</h3>
-            <p>반복 작업을 줄이는 도구. CLI, 에디터 확장, 워크플로 자동화, 개발자 경험.</p>
-            <ul class="tags"><li>CLI</li><li>Plugins</li><li>DX</li></ul>
-          </li>
-          <li class="card reveal">
-            <span class="card__no">/04</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5"/><circle cx="10" cy="12" r="3"/><circle cx="38" cy="12" r="3"/><circle cx="10" cy="36" r="3"/><circle cx="38" cy="36" r="3"/><path d="M13 14l7 6M35 14l-7 6M13 34l7-6M35 34l-7-6"/></svg>
-            <h3>AI Agents</h3>
-            <p>스스로 판단하고 도구를 쓰는 에이전트. LLM 오케스트레이션, MCP, 자동화 파이프라인.</p>
-            <ul class="tags"><li>LLM</li><li>MCP</li><li>Agents</li></ul>
-          </li>
-          <li class="card reveal">
-            <span class="card__no">/05</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="26" rx="3"/><path d="M8 17h32M18 25l-4 3 4 3M30 25l4 3-4 3M26 23l-4 10"/></svg>
-            <h3>Software</h3>
-            <p>웹과 데스크톱, 모바일 앱. 작고 빠르며 오래 쓰기 좋은 제품을 만듭니다.</p>
-            <ul class="tags"><li>Web</li><li>Desktop</li><li>Mobile</li></ul>
-          </li>
-          <li class="card reveal">
-            <span class="card__no">/06</span>
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 16h20a8 8 0 0 1 8 8v4a6 6 0 0 1-10.6 3.8L29 29H19l-2.4 2.8A6 6 0 0 1 6 28v-4a8 8 0 0 1 8-8z"/><path d="M15 21v6M12 24h6"/><circle cx="31" cy="22" r="1.5"/><circle cx="34" cy="26" r="1.5"/></svg>
-            <h3>Games</h3>
-            <p>직접 플레이하며 다듬는 인디 게임. 프로토타입과 인터랙티브 아트도 만듭니다.</p>
-            <ul class="tags"><li>Unity</li><li>Godot</li><li>Shaders</li></ul>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ APPROACH ============ -->
-    <section class="section approach" id="approach">
-      <div class="wrap">
-        <header class="section__head reveal">
-          <p class="kicker">03 — Approach</p>
-          <h2 class="h2">아이디어를 <em>구현하는 과정</em></h2>
-        </header>
-
-        <div class="steps">
-          <article class="step reveal">
-            <div class="step__viz" data-mode="disperse" aria-hidden="true"></div>
-            <span class="step__no">Disperse</span>
-            <h3>관찰하고 나눠보기</h3>
-            <p>문제를 작은 단위로 나누고, 무엇이 필요한지 살펴봅니다.</p>
-          </article>
-          <article class="step reveal">
-            <div class="step__viz" data-mode="gather" aria-hidden="true"></div>
-            <span class="step__no">Gather</span>
-            <h3>모으고 시험하기</h3>
-            <p>스케치, 코드, 납땜 등으로 프로토타입을 만들고 아이디어를 시험합니다.</p>
-          </article>
-          <article class="step reveal">
-            <div class="step__viz" data-mode="condense" aria-hidden="true"></div>
-            <span class="step__no">Condense</span>
-            <h3>정리하고 다듬기</h3>
-            <p>필요한 기능을 중심으로 정리하고, 안정적으로 동작하도록 다듬습니다.</p>
-          </article>
-          <article class="step reveal">
-            <div class="step__viz" data-mode="release" aria-hidden="true"></div>
-            <span class="step__no">Release</span>
-            <h3>공개하고 개선하기</h3>
-            <p>결과물을 공개하고, 사용하면서 얻은 피드백을 반영합니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LAB ============ -->
-    <section class="section lab" id="lab">
-      <div class="wrap">
-        <header class="section__head section__head--row reveal">
-          <div>
-            <p class="kicker">04 — Lab</p>
-            <h2 class="h2">작업 중인 <em>프로젝트</em></h2>
-          </div>
-          <p class="section__note">진행 중인 실험과 프로젝트를 소개합니다.</p>
-        </header>
-
-        <!-- Rendered from the project content (js/content.js). Prerendered by scripts/prerender.mjs; main.js re-renders it from the live content. -->
-        <ul class="lab__list" id="labList">
-<!-- prerender:lab -->
-          <li class="lab__item reveal">
-            <span class="lab__status lab__status--live">Beta</span>
-            <h3><a class="lab__link" href="/projects/fdpt/">FdPT<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+    <!-- Prerendered by scripts/prerender.mjs; js/main.js refreshes it from the live content. -->
+    <ul class="works" id="work">
+<!-- prerender:works -->
+<li class="work" data-cat="software">
+            <a class="tile" href="/projects/fdpt/" style="background:#2024cc" tabindex="-1" aria-hidden="true"><img class="tile__mark" src="/assets/marks/fdpt.svg" style="--w:41%" alt="" /><img class="tile__peek" src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/fdpt/media/feature-3d.webp" style="object-position:42% 50%" alt="" loading="lazy" /></a>
+            <div class="work__row"><h2><a href="/projects/fdpt/">FdPT</a></h2><a class="link" href="https://fdpt-editor.finedustworks.com/" target="_blank" rel="noopener" aria-label="FdPT 열기 (새 탭)">열기</a></div>
             <p>웹 데모와 청중 참여를 슬라이드 안에서 진행하는 발표 도구</p>
-            <span class="lab__cat">Software</span>
           </li>
-          <li class="lab__item reveal">
-            <span class="lab__status">Prototype</span>
-            <h3><a class="lab__link" href="/projects/pimpi/">PIMPI<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+          <li class="work" data-cat="agents">
+            <a class="tile" href="/projects/pimpi/" style="background:#f4e6da" tabindex="-1" aria-hidden="true"><img class="tile__mark" src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/pimpi/media/pimpi-main.png" style="--w:66%" alt="" /></a>
+            <div class="work__row"><h2><a href="/projects/pimpi/">PIMPI</a></h2><span>시제품</span></div>
             <p>말이나 글로 PC 작업을 요청하는 로컬 개인 비서</p>
-            <span class="lab__cat">AI Agents</span>
           </li>
-          <li class="lab__item reveal">
-            <span class="lab__status">Prototype</span>
-            <h3><a class="lab__link" href="/projects/soundfunnel/">SoundFunnel<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+          <li class="work" data-cat="software">
+            <a class="tile" href="/projects/soundfunnel/" style="background:#ff7a00" tabindex="-1" aria-hidden="true"><img class="tile__mark" src="/assets/marks/soundfunnel.svg" style="--w:46%" alt="" /><img class="tile__peek" src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/soundfunnel/media/receiver-main.png" style="object-position:50% 29%" alt="" loading="lazy" /></a>
+            <div class="work__row"><h2><a href="/projects/soundfunnel/">SoundFunnel</a></h2><a class="link" href="https://github.com/FineDust-Works/SoundFunnel/releases/latest" target="_blank" rel="noopener" aria-label="SoundFunnel 내려받기 (새 탭)">내려받기</a></div>
             <p>휴대폰에 연결한 이어폰으로 PC 소리까지 듣는 앱</p>
-            <span class="lab__cat">Software</span>
           </li>
-          <li class="lab__item reveal">
-            <span class="lab__status lab__status--live">Live</span>
-            <h3><a class="lab__link" href="/projects/human-describes-in-game/">Human Describes in Game<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+          <li class="work" data-cat="games">
+            <a class="tile" href="/projects/human-describes-in-game/" style="background:#eeece2" tabindex="-1" aria-hidden="true"><img class="tile__mark" src="/assets/marks/human-describes-in-game.svg" style="--w:66%" alt="" /><img class="tile__peek" src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/human-describes-in-game/media/guess.jpg" style="object-position:51.5% 50%" alt="" loading="lazy" /></a>
+            <div class="work__row"><h2><a href="/projects/human-describes-in-game/">Human Describes in Game</a></h2><a class="link" href="https://describe.finedustworks.com" target="_blank" rel="noopener" aria-label="Human Describes in Game 플레이 (새 탭)">플레이</a></div>
             <p>카드로 만든 문장을 읽고 친구의 감각을 맞히는 온라인 파티게임</p>
-            <span class="lab__cat">Games</span>
           </li>
-          <li class="lab__item reveal">
-            <span class="lab__status lab__status--live">Live</span>
-            <h3><a class="lab__link" href="/projects/country-game/">나라 열다섯 고개<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+          <li class="work" data-cat="games">
+            <a class="tile" href="/projects/country-game/" style="background:#2b5268" tabindex="-1" aria-hidden="true"><img class="tile__mark" src="/assets/marks/country-game.svg" style="--w:55%" alt="" /><img class="tile__peek" src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/country-game/media/mobile-play.webp" style="object-position:50% 0" alt="" loading="lazy" /></a>
+            <div class="work__row"><h2><a href="/projects/country-game/">나라 열다섯 고개</a></h2><a class="link" href="https://countrygame.finedustworks.com/" target="_blank" rel="noopener" aria-label="나라 열다섯 고개 플레이 (새 탭)">플레이</a></div>
             <p>단서를 하나씩 열며 어느 나라인지 맞히는 웹 퀴즈 게임</p>
-            <span class="lab__cat">Games</span>
           </li>
-          <li class="lab__item reveal">
-            <span class="lab__status lab__status--live">Live</span>
-            <h3><a class="lab__link" href="/projects/trickypedia/">trickypedia<span class="lab__arrow" aria-hidden="true">↗</span></a></h3>
+          <li class="work" data-cat="games">
+            <a class="tile" href="/projects/trickypedia/" style="background:#15181a" tabindex="-1" aria-hidden="true"><img class="tile__mark" src="/assets/marks/trickypedia.svg" style="--w:40%" alt="" /><img class="tile__peek" src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/trickypedia/media/play.webp" style="object-position:0 0" alt="" loading="lazy" /></a>
+            <div class="work__row"><h2><a href="/projects/trickypedia/">trickypedia</a></h2><a class="link" href="https://trickypedia.finedustworks.com/" target="_blank" rel="noopener" aria-label="trickypedia 플레이 (새 탭)">플레이</a></div>
             <p>먹칠된 위키백과 문서를 한 단어씩 벗겨 내고 제목을 맞히는 웹 게임</p>
-            <span class="lab__cat">Games</span>
           </li>
-<!-- /prerender:lab -->
-        </ul>
-        <div class="lab__more reveal">
-          <a class="btn btn--ghost" href="/projects/"><span class="btn__face">모든 프로젝트 보기<span class="btn__arrow" aria-hidden="true">→</span></span></a>
-        </div>
+<!-- /prerender:works -->
+    </ul>
+
+    <section class="info" id="about">
+      <h2>소개</h2>
+      <div>
+        <p>FineDust Works는 설계부터 구현까지 한 사람이 맡는 1인 스튜디오입니다.</p>
+        <p>PC와 휴대폰을 오갈 때마다 이어폰을 바꿔 연결하기 번거로워서 SoundFunnel을, 데모를 보여주려고 화면을 옮길 때마다 발표가 끊겨서 FdPT를 만들고 있습니다.</p>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <div class="wrap contact__inner reveal">
-        <p class="kicker">05 — Contact</p>
-        <h2 class="contact__title">함께 만들고 싶은<br /><em>것이 있다면.</em></h2>
-        <p class="contact__lede">협업이나 외주 문의, 프로젝트에 대한 이야기 모두 편하게 연락 주세요.</p>
-        <a class="contact__mail" href="mailto:hello@finedustworks.com" title="클릭하면 주소가 복사됩니다">hello@finedustworks.com</a>
-        <ul class="socials">
-          <li><a href="https://github.com/FineDust-Works" target="_blank" rel="noopener noreferrer" aria-label="FineDust-Works GitHub 조직 (새 탭)">GitHub</a></li>
-        </ul>
+    <section class="info" id="contact">
+      <h2>연락</h2>
+      <div>
+        <p>협업이나 외주 문의, 프로젝트에 대한 이야기 모두 편하게 보내주세요.</p>
+        <p><a class="mail" href="mailto:hello@finedustworks.com">hello@finedustworks.com</a><span id="copied" role="status"></span></p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span class="footer__brand"><img src="assets/logo.svg" alt="" width="14" height="16" /> FineDust Works</span>
-      <span>© <span id="year">2026</span> FineDust Works. All rights reserved.</span>
-      <a class="footer__top" href="#top">Back to top <span class="footer__arrow" aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
+  <footer class="page footer"><span>© <span id="year">2026</span> FineDust Works</span><a href="https://github.com/FineDust-Works" target="_blank" rel="noopener">GitHub</a></footer>
 
   <script src="js/content.js"></script>
+  <script src="js/render.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

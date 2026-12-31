@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>trickypedia — FineDust Works</title>
   <meta name="description" content="먹칠된 위키백과 문서를 한 단어씩 벗겨 내고 제목을 맞히는 웹 게임. 한국어 위키백과 문서가 조사와 어미만 남기고 가려진 채 나옵니다. 떠오르는 단어를 넣으면 본문 곳곳에서 그 단어가 열리고, 드러난 문맥을 단서로 문서의 제목을 맞힙니다." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#26282a" />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://finedustworks.com/projects/trickypedia/" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -17,89 +17,80 @@
   <meta property="og:url" content="https://finedustworks.com/projects/trickypedia/" />
   <meta property="og:site_name" content="FineDust Works" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/trickypedia/media/trickypedia-logo.svg" />
+  <meta property="og:image" content="https://finedustworks.com/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/projects.css" />
 </head>
-<body class="page-projects" id="top">
+<body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-
-  <header class="nav" id="nav">
-    <a class="nav__brand" href="/" aria-label="FineDust Works 홈">
-      <img src="/assets/logo.svg" alt="" width="22" height="25" />
-      <span>FineDust<b>Works</b></span>
-    </a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">
-      <span></span><span></span>
-    </button>
-    <nav class="nav__links" id="navLinks">
-      <a href="/#about">About</a>
-      <a href="/#domains">Domains</a>
-      <a href="/#approach">Approach</a>
-      <a href="/#lab">Lab</a>
-      <a href="/projects/">Projects</a>
-      <a href="/#contact" class="nav__cta">Contact</a>
-    </nav>
+  <header class="page top">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="25" height="28" />FineDust Works</a>
+    <nav aria-label="주 메뉴"><ul>
+      <li><a href="/projects/">작업</a></li>
+      <li><a href="/#about">소개</a></li>
+      <li><a href="/#contact">연락</a></li>
+    </ul></nav>
   </header>
 
   <main id="main">
-    <!-- Prerendered by scripts/prerender.mjs for crawlers and no-JS readers; js/projects.js re-renders it from the live content. -->
-    <div id="projects" aria-live="polite">
+    <!-- Prerendered by scripts/prerender.mjs; js/projects.js refreshes it from the live content. -->
+    <div id="projects">
 <!-- prerender:projects -->
-      <section class="phero">
-        <div class="wrap phero__grid">
-          <div class="phero__text">
-            <nav class="pcrumb" aria-label="위치"><a href="/projects/">Projects</a><span>/</span><a href="/projects/?category=games">Games</a></nav>
-            <div class="phero__meta"><span class="lab__status lab__status--live">Live</span><span>Updated 2026-12-26</span></div>
-            <h1 class="phero__title">trickypedia</h1>
+<div class="page">
+        <header class="intro">
+          <div class="intro__text">
+            <h1 class="title">trickypedia</h1>
             
-            <p class="phero__tagline">먹칠된 위키백과 문서를 한 단어씩 벗겨 내고 제목을 맞히는 웹 게임</p>
-            <div class="prose phero__summary"><p>한국어 위키백과 문서가 조사와 어미만 남기고 가려진 채 나옵니다. 떠오르는 단어를 넣으면 본문 곳곳에서 그 단어가 열리고, 드러난 문맥을 단서로 문서의 제목을 맞힙니다.</p></div>
-            <div class="hero__actions phero__actions">
-              <a class="btn btn--solid" href="https://trickypedia.finedustworks.com/" target="_blank" rel="noopener"><span class="btn__face">게임 시작하기<span class="btn__arrow" aria-hidden="true">↗</span></span></a>
-              <a class="btn btn--ghost" href="https://github.com/FineDust-Works/Trickypedia" target="_blank" rel="noopener noreferrer" aria-label="trickypedia GitHub 저장소 (새 탭)"><span class="btn__face">GitHub<span class="btn__arrow" aria-hidden="true">↗</span></span></a>
-              
-            </div>
+            <p class="intro__tagline">먹칠된 위키백과 문서를 한 단어씩 벗겨 내고 제목을 맞히는 웹 게임</p>
+            <div class="prose"><p>한국어 위키백과 문서가 조사와 어미만 남기고 가려진 채 나옵니다. 떠오르는 단어를 넣으면 본문 곳곳에서 그 단어가 열리고, 드러난 문맥을 단서로 문서의 제목을 맞힙니다.</p></div>
+            <p class="actions"><a class="button" href="https://trickypedia.finedustworks.com/" target="_blank" rel="noopener">게임 시작하기</a><a class="link" href="https://github.com/FineDust-Works/Trickypedia" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            <p class="facts"><span>공개</span><span>Games</span><span>2026-12-26 업데이트</span></p>
           </div>
-          <figure class="phero__cover"><button class="pgallery__btn" data-cover aria-label="대표 이미지 크게 보기"><img src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/trickypedia/media/trickypedia-logo.svg" alt="회색 칸 사이에 노란 칸 하나가 열린 소문자 t 모양 로고와 trickypedia 이름" /></button></figure>
+          <div class="tile" style="background:#15181a" aria-hidden="true"><img class="tile__mark" src="/assets/marks/trickypedia.svg" style="--w:40%" alt="" /></div>
+        </header>
+        <div class="detail">
+          <nav class="toc" aria-label="이 페이지의 내용"><ul><li><a href="#overview">개요</a></li><li><a href="#features">기능</a></li><li><a href="#architecture">구조</a></li><li><a href="#runtime-limitations">사용 조건</a></li></ul></nav>
+          <div class="detail__body">
+            <section class="chapter" id="overview"><h2>개요</h2><div class="prose"><p>가려진 칸의 글자 수와 남아 있는 조사·어미가 첫 단서입니다. 단어를 하나씩 열며 문장의 뜻을 좁혀 가고, 제목의 단어를 모두 열거나 제목을 바로 입력하면 끝납니다.</p></div><section class="part"><h3>할 수 있는 것</h3><ul class="bullets"><li>쉬움·보통·어려움 세 가지 난이도</li><li>활용형까지 함께 여는 한국어 형태소 분석</li><li>같은 문서를 함께 푸는 문제 코드</li><li>계정 가입과 설치 없이 브라우저에서 플레이</li></ul></section><section class="part"><h3>사용한 기술</h3><p class="plain">HTML, CSS, JavaScript, WebAssembly, MediaWiki API</p></section></section>
+            <section class="chapter" id="features"><h2>기능</h2><ul class="features"><li class="is-text">
+          
+          <div><h3>세 가지 난이도</h3><p class="plain">익숙한 문서부터 덜 알려진 문서까지 원하는 난이도로 새 문제를 시작합니다.</p><dl class="terms"><div><dt>작동 방식</dt><dd>쉬움은 김치·태양·세종처럼 널리 알려진 주제에서 고릅니다. 보통은 30개가 넘는 언어로 쓰인 문서를 우선하고, 어려움은 덜 알려진 문서까지 포함합니다.</dd></div></dl></div>
+        </li><li>
+          <figure class="figure"><button type="button" class="zoom" aria-label="단어 여덟 개를 추측해 한국·음식·겨울·배추·소금·발효가 열린 본문과 단어별 횟수 목록 크게 보기"><img src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/trickypedia/media/play.webp" alt="단어 여덟 개를 추측해 한국·음식·겨울·배추·소금·발효가 열린 본문과 단어별 횟수 목록" loading="lazy" /></button><figcaption>방금 넣은 단어는 노란색으로 표시됩니다. 본문: 한국어 위키백과, CC BY-SA 4.0</figcaption></figure>
+          <div><h3>단어로 여는 본문</h3><p class="plain">추측한 단어가 본문에 있으면 나온 자리를 모두 열고 몇 곳인지 알려 줍니다.</p><dl class="terms"><div><dt>작동 방식</dt><dd>입력한 단어는 횟수와 함께 목록에 쌓입니다. 목록의 단어를 누르면 본문에서 그 단어가 있는 위치로 차례로 이동합니다.</dd></div><div><dt>다른 점</dt><dd>단어의 일부만으로는 열리지 않습니다. ‘한국’을 넣어도 ‘한국어’는 가려진 채로 남습니다.</dd></div></dl></div>
+        </li><li>
+          <figure class="figure"><button type="button" class="zoom" aria-label="힌트로 담그다가 열리면서 본문의 담그·담근·담가가 모두 노란색으로 표시된 화면 크게 보기"><img src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/trickypedia/media/word-forms.webp" alt="힌트로 담그다가 열리면서 본문의 담그·담근·담가가 모두 노란색으로 표시된 화면" loading="lazy" /></button><figcaption>‘담그다’ 하나로 담그·담근·담가가 함께 열립니다. 본문: 한국어 위키백과, CC BY-SA 4.0</figcaption></figure>
+          <div><h3>모양이 달라도 함께 열리는 말</h3><p class="plain">활용형이 다른 같은 말과 값이 같은 숫자 표현을 한 번에 엽니다.</p><dl class="terms"><div><dt>작동 방식</dt><dd>‘태어난’을 넣으면 ‘태어났다’의 ‘태어났’도 열립니다. 숫자 3을 넣으면 ‘세 마리’의 ‘세’와 ‘삼 년’의 ‘삼’까지 함께 열립니다.</dd></div></dl></div>
+        </li><li class="is-text">
+          
+          <div><h3>단어 힌트와 포기</h3><p class="plain">막히면 단어 하나를 힌트로 열거나 정답을 확인합니다.</p><dl class="terms"><div><dt>작동 방식</dt><dd>힌트는 아직 가려진 단어 중 본문에 가장 많이 나온 것을 엽니다. 제목과 겹치는 단어는 제외하며, 쓴 횟수는 추측과 따로 셉니다.</dd></div></dl></div>
+        </li><li>
+          <figure class="figure"><button type="button" class="zoom" aria-label="아홉 번 만에 김치를 맞혀 가려졌던 본문이 모두 공개되고 추측 목록에 정답이 표시된 결과 화면 크게 보기"><img src="https://raw.githubusercontent.com/cheesedongjin/finedust-works-content/main/projects/trickypedia/media/result.webp" alt="아홉 번 만에 김치를 맞혀 가려졌던 본문이 모두 공개되고 추측 목록에 정답이 표시된 결과 화면" loading="lazy" /></button><figcaption>직접 연 단어와 끝난 뒤 공개된 단어를 다른 색으로 구분합니다. 본문: 한국어 위키백과 ‘김치’, CC BY-SA 4.0</figcaption></figure>
+          <div><h3>결과와 문제 공유</h3><p class="plain">문제를 끝내면 전체 본문과 추측 횟수를 확인하고 위키백과 원문으로 이동합니다.</p><dl class="terms"><div><dt>작동 방식</dt><dd>문제 코드를 전달하면 상대도 같은 문서를 풀 수 있습니다. 복사한 결과에는 코드와 추측·힌트 횟수만 담기고 제목은 들어가지 않습니다.</dd></div></dl></div>
+        </li></ul></section>
+            <section class="chapter" id="architecture"><h2>구조</h2><div class="prose"><p>별도의 게임 서버 없이 브라우저가 문서를 받아 분석하고 가립니다.</p></div><section class="part"><h3>기술 구성</h3><ul class="stack"><li><strong>문서</strong><div><p>MediaWiki API</p><p class="dim">한국어 위키백과에서 본문과 넘겨주기 제목을 가져오고, 문서 분량과 다른 언어판 수로 난이도에 맞는 문서를 고릅니다.</p></div></li><li><strong>형태소 분석</strong><div><p>Garu, WebAssembly</p><p class="dim">어절을 단어와 조사·어미로 나눠 가릴 부분을 정하고, 활용형을 기본형으로 묶습니다.</p></div></li><li><strong>화면과 기록</strong><div><p>HTML, CSS, JavaScript, localStorage</p><p class="dim">추측한 단어를 본문에 표시하고 진행 상황과 기록을 브라우저에 저장합니다.</p></div></li></ul></section></section>
+            <section class="chapter" id="runtime-limitations"><h2>사용 조건</h2><section class="part"><h3>실행 환경</h3><div class="prose"><p>문서를 위키백과에서 바로 불러오므로 인터넷 연결이 필요합니다. 최신 버전의 Chrome·Edge·Safari·Firefox에서 실행합니다.</p></div></section><section class="part"><h3>기록 저장</h3><div class="prose"><p>진행 상황과 기록은 플레이한 브라우저에만 저장됩니다. 최근 40개 문제의 진행 상황을 보관하며, 브라우저의 사이트 데이터를 지우면 함께 사라집니다.</p></div></section><section class="part"><h3>본문 범위와 단어 구분</h3><div class="prose"><p>긴 문서는 앞부분만 나옵니다. 단어를 자동으로 나누기 때문에 외래어나 전문 용어는 잘못 나뉠 수 있습니다. 한글과 숫자가 아닌 외국어 단어는 문제가 끝날 때까지 열리지 않습니다.</p></div></section></section>
+          </div>
         </div>
-      </section>
-      <div class="ppanels wrap">
-        <section class="ppanel" id="panel-overview">
-          <dl class="pfacts"><div><dt>Status</dt><dd>Live</dd></div><div><dt>Domain</dt><dd>Games</dd></div><div><dt>Version</dt><dd>—</dd></div><div><dt>Updated</dt><dd>2026-12-26</dd></div></dl>
-          <div class="pcols">
-            <section class="psec"><header class="psec__head"><p class="kicker">Concept</p><h2 class="psec__title">핵심 컨셉</h2></header><div class="prose"><p>가려진 칸의 글자 수와 남아 있는 조사·어미가 첫 단서입니다. 단어를 하나씩 열며 문장의 뜻을 좁혀 가고, 제목의 단어를 모두 열거나 제목을 바로 입력하면 끝납니다.</p></div></section>
-            
-          </div>
-          <section class="psec"><header class="psec__head"><p class="kicker">Highlights</p><h2 class="psec__title">한눈에 보기</h2></header><ol class="plist-rows"><li><span class="card__no">/01</span><span>쉬움·보통·어려움 세 가지 난이도</span></li><li><span class="card__no">/02</span><span>활용형까지 함께 여는 한국어 형태소 분석</span></li><li><span class="card__no">/03</span><span>같은 문서를 함께 푸는 문제 코드</span></li><li><span class="card__no">/04</span><span>계정 가입과 설치 없이 브라우저에서 플레이</span></li></ol></section>
-          <section class="psec"><header class="psec__head"><p class="kicker">Stack</p></header><ul class="tags tags--lg"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WebAssembly</li><li>MediaWiki API</li></ul></section>
-          <section class="psec"><header class="psec__head"><p class="kicker">Features</p><h2 class="psec__title">주요 기능</h2></header><ol class="plist-rows"><li><span class="card__no">/01</span><span><strong>세 가지 난이도</strong> — 익숙한 문서부터 덜 알려진 문서까지 원하는 난이도로 새 문제를 시작합니다.</span></li><li><span class="card__no">/02</span><span><strong>단어로 여는 본문</strong> — 추측한 단어가 본문에 있으면 나온 자리를 모두 열고 몇 곳인지 알려 줍니다.</span></li><li><span class="card__no">/03</span><span><strong>모양이 달라도 함께 열리는 말</strong> — 활용형이 다른 같은 말과 값이 같은 숫자 표현을 한 번에 엽니다.</span></li><li><span class="card__no">/04</span><span><strong>단어 힌트와 포기</strong> — 막히면 단어 하나를 힌트로 열거나 정답을 확인합니다.</span></li><li><span class="card__no">/05</span><span><strong>결과와 문제 공유</strong> — 문제를 끝내면 전체 본문과 추측 횟수를 확인하고 위키백과 원문으로 이동합니다.</span></li></ol></section>
-        </section>
+        <nav class="siblings" aria-label="다른 프로젝트">
+          <a href="/projects/country-game/"><span>이전</span>나라 열다섯 고개</a>
+          
+        </nav>
       </div>
-      <nav class="pnext wrap" aria-label="다른 프로젝트">
-        <a href="/projects/country-game/"><span class="kicker">← Previous</span><strong>나라 열다섯 고개</strong></a>
-        <a class="pnext__all" href="/projects/"><span class="kicker">All projects</span><strong>모든 프로젝트</strong></a>
-        <span></span>
-      </nav>
 <!-- /prerender:projects -->
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span class="footer__brand"><img src="/assets/logo.svg" alt="" width="14" height="16" /> FineDust Works</span>
-      <span>© <span id="year">2026</span> FineDust Works. All rights reserved.</span>
-      <a class="footer__top" href="#top">Back to top <span class="footer__arrow" aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
+  <footer class="page footer"><span>© <span id="year">2026</span> FineDust Works</span><a href="https://github.com/FineDust-Works" target="_blank" rel="noopener">GitHub</a></footer>
 
   <script src="/js/content.js"></script>
+  <script src="/js/render.js"></script>
   <script src="/js/projects.js"></script>
   <script src="/js/main.js"></script>
 </body>
